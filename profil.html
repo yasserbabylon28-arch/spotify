@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasser - Samir Kasalla | Grove Street</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --primary-dark: #c1cec6;
+            --secondary: #000000;
+            --bg-dark: #0a0a0a;
+            --card-bg: rgba(18, 18, 18, 0.9);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #999;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Enhanced Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at top right, rgba(134, 5, 81, 0.15), transparent 50%),
+                radial-gradient(ellipse at bottom left, rgba(10, 12, 138, 0.15), transparent 50%),
+                radial-gradient(ellipse at center, rgba(0, 255, 100, 0.08), transparent 60%),
+                linear-gradient(180deg, #000000 0%, #0a0a0a 100%);
+            animation: bgPulse 20s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Animated Gradient Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .orb1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(134, 5, 81, 0.6), transparent 70%);
+            top: -250px;
+            left: -250px;
+            animation: floatOrb 25s ease-in-out infinite;
+        }
+
+        .orb2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(10, 12, 138, 0.5), transparent 70%);
+            bottom: -300px;
+            right: -300px;
+            animation: floatOrb 30s ease-in-out infinite reverse;
+        }
+
+        .orb3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(191, 206, 197, 0.4), transparent 70%);
+            top: 40%;
+            left: 50%;
+            animation: floatOrb 20s ease-in-out infinite;
+            animation-delay: 5s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(80px, -80px) scale(1.1);
+            }
+            50% {
+                transform: translate(-50px, 100px) scale(0.95);
+            }
+            75% {
+                transform: translate(60px, 50px) scale(1.05);
+            }
+        }
+
+        /* Subtle Grid */
+        .grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 520px;
+            width: 100%;
+            padding: 20px;
+            animation: fadeInScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Glass Card */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 48px 36px;
+            box-shadow: 
+                0 20px 70px var(--shadow),
+                0 0 80px rgba(0, 255, 100, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.05),
+                transparent
+            );
+            animation: shine 8s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            50%, 100% { left: 200%; }
+        }
+
+        /* Profile */
+        .profile {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 170px;
+            height: 160px;
+            margin: 0 auto 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .avatar-glow {
+            position: absolute;
+            inset: -6px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark), #860551, #0a0c8a);
+            background-size: 300% 300%;
+            animation: gradientRotate 6s ease infinite;
+            padding: 3px;
+        }
+
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .avatar {
+            width: 170px;
+            height: 160px;
+            border-radius: 30px;
+            background: url('bild.jpg') center/cover;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.6),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05) rotate(-3deg);
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.2) 0%,
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .avatar:hover::after {
+            opacity: 1;
+        }
+
+        /* Status Badge */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(99, 28, 105, 0.3);
+            padding: 10px 18px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(243, 243, 243, 0.1);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--primary);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1.5px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        /* Role Tags */
+        .roles {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .role {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: default;
+        }
+
+        .role:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(233, 243, 237, 0.5);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(134, 145, 138, 0.15);
+        }
+
+        /* Links */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 20px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.08),
+                transparent
+            );
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .link:hover::before {
+            transform: translateX(100%);
+        }
+
+        .link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(193, 202, 197, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(0, 255, 100, 0.15);
+        }
+
+        .link:active {
+            transform: translateY(-2px);
+        }
+
+        .link-icon {
+            font-size: 1.6rem;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+            flex-shrink: 0;
+        }
+
+        .link-text {
+            flex: 1;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .link-arrow {
+            font-size: 1.4rem;
+            opacity: 0.3;
+            transition: all 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .link:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(6px);
+        }
+
+        /* Spotify Card */
+        .spotify {
+            background: linear-gradient(135deg, rgba(182, 192, 185, 0.15) 0%, rgba(114, 37, 88, 0.08) 100%);
+            border: 1px solid rgba(114, 20, 83, 0.4);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: 4px;
+        }
+
+        .spotify:hover {
+            background: linear-gradient(135deg, rgba(205, 219, 210, 0.25) 0%, rgba(205, 216, 210, 0.15) 100%);
+            border-color: rgba(18, 32, 23, 0.7);
+            transform: translateY(-4px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(203, 211, 206, 0.3);
+        }
+
+        .spotify-cover {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #bacac0 0%, #771f70 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 10px 30px rgba(183, 196, 188, 0.4);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .spotify:hover .spotify-cover {
+            transform: scale(1.05);
+        }
+
+        .spotify-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .spotify-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .spotify-artist {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .spotify-play {
+            width: 50px;
+            height: 50px;
+            background: #8c728f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 8px 25px rgba(202, 211, 205, 0.5);
+            transition: all 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .spotify:hover .spotify-play {
+            transform: scale(1.2) rotate(90deg);
+            box-shadow: 0 10px 35px rgba(197, 204, 199, 0.7);
+        }
+
+        /* Quote */
+        .quote {
+            margin-top: 36px;
+            padding: 28px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 22px;
+            text-align: center;
+            font-style: italic;
+            color: rgba(155, 96, 147, 0.9);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .quote::before,
+        .quote::after {
+            font-family: Georgia, serif;
+            font-size: 3.5rem;
+            opacity: 0.15;
+            position: absolute;
+        }
+
+        .quote::before {
+            content: '"';
+            top: 5px;
+            left: 20px;
+        }
+
+        .quote::after {
+            content: '"';
+            bottom: -15px;
+            right: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 36px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(212, 199, 199, 0.08);
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 40px 28px;
+                border-radius: 28px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .avatar-container {
+                width: 140px;
+                height: 140px;
+            }
+
+            .avatar {
+                width: 134px;
+                height: 134px;
+            }
+
+            .link {
+                padding: 18px 20px;
+                font-size: 0.9rem;
+            }
+
+            .link-text {
+                font-size: 0.88rem;
+            }
+
+            .roles {
+                gap: 8px;
+            }
+
+            .role {
+                font-size: 0.82rem;
+                padding: 8px 14px;
+            }
+
+            .quote {
+                font-size: 0.95rem;
+                padding: 24px;
+            }
+        }
+
+        /* Loading State */
+        @keyframes shimmerLoading {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="background"></div>
+    <div class="grid"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            <div class="profile">
+                <div class="avatar-container">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar" id="avatar"></div>
+                </div>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Vllt Online aber nur vllt auf Grand RP DE01
+                </div>
+
+                <h1>Yasser, wollte nur sagen, ich heiße in RL so...</h1>
+                <p class="subtitle">aka Samir Kasalla, so heiß ich in Gwand RPÖ</p>
+
+                <div class="roles">
+                    <span class="role">
+                        <span>👑</span>
+                        Grove Street Gang | Vize-Leader
+                    </span>
+
+
+                    <span class="role">
+                        <span>📍</span>
+                        Grand RP Server #DE01
+                    </span>
+                </div>
+            </div>
+
+            <div class="links">
+                <a href="https://www.schnelle-online.info/Atomuhr-Uhrzeit.html" class="link" target="_blank">
+                    <span class="link-icon">🐦</span>
+                    <span class="link-text">Twitter, brauche ich nicht. Hab ich nicht, wer drauf geht naja.</span>
+                    <span class="link-arrow">→</span>
+                </a>
+
+                <a href="https://discord.com/users/dschingischan" class="link" target="_blank">
+                    <span class="link-icon">💬</span>
+                    <span class="link-text">Discord: dschingischan ⬅️ das ist mein Onkel btw</span>
+                    <span class="link-arrow">→</span>
+                </a>
+
+                <a href="https://discord.gg/6b5rXEQd7J" class="link" target="_blank">
+                    <span class="link-icon">🎮</span>
+                    <span class="link-text">Beschde Discord Server aldar!!!</span>
+                    <span class="link-arrow">→</span>
+                </a>
+
+                <a href="https://github.com/DEIN_GITHUB" class="link" target="_blank">
+                    <span class="link-icon">💻</span>
+                    <span class="link-text">GitHub = Por*Hu*</span>
+                    <span class="link-arrow">→</span>
+                </a>
+
+                <a href="https://open.spotify.com/user/31xwvyd37y5kcis6lfpgfxf4nz54" class="spotify" target="_blank">
+                    <div class="spotify-cover">🎹</div>
+                    <div class="spotify-info">
+                        <div class="spotify-title">20 in 1 ungefähr</div>
+                        <div class="spotify-artist">Komischer Mix aber egal</div>
+                    </div>
+                    <div class="spotify-play">▶</div>
+                </a>
+            </div>
+
+            <div class="quote">
+                Ich sitz schon wieder vorm PC, spiele WoW...
+            </div>
+
+            <div class="footer">
+                <p class="footer-text">© 2025 Yasser - LIFE FOR ME 💚</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Particle System
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 60;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 3 + 1;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 12 + 18) + 's';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                
+                // Random colors
+                const colors = [
+                    'rgba(255, 255, 255, 0.8)',
+                    'rgba(0, 255, 100, 0.6)',
+                    'rgba(134, 5, 81, 0.5)',
+                    'rgba(10, 12, 138, 0.5)'
+                ];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+
+            // Smooth reveal animation
+            const card = document.querySelector('.card');
+            setTimeout(() => {
+                card.style.opacity = '1';
+            }, 100);
+        });
+
+        // Enhanced Avatar Easter Egg
+        const avatar = document.getElementById('avatar');
+        let clickCount = 0;
+        let clickTimer = null;
+
+        avatar.addEventListener('click', () => {
+            clickCount++;
+            
+            // Reset after 3 seconds of no clicks
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+            }, 3000);
+
+            // Easter egg at 5 clicks
+            if (clickCount === 5) {
+                // Create confetti effect
+                createConfetti();
+                alert('FÜR mich FOR life! 📺🪖');
+                clickCount = 0;
+            }
+        });
+
+        // Confetti effect
+        function createConfetti() {
+            const colors = ['#00ff64', '#860551', '#0a0c8a', '#ffffff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                confetti.style.borderRadius = '50%';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                
+                document.body.appendChild(confetti);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 300 + 200;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let x = 0, y = 0;
+                const gravity = 500;
+                const startTime = Date.now();
+                
+                function animate() {
+                    const elapsed = (Date.now() - startTime) / 1000;
+                    x = vx * elapsed;
+                    y = vy * elapsed + 0.5 * gravity * elapsed * elapsed;
+                    
+                    confetti.style.transform = `translate(${x}px, ${y}px)`;
+                    confetti.style.opacity = 1 - elapsed;
+                    
+                    if (elapsed < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        confetti.remove();
+                    }
+                }
+                
+                animate();
+            }
+        }
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add keyboard shortcut (Press 'G' for Grove Street easter egg)
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'g') {
+                const roles = document.querySelectorAll('.role');
+                roles.forEach(role => {
+                    role.style.transform = 'scale(1.15) rotate(5deg)';
+                    setTimeout(() => {
+                        role.style.transform = '';
+                    }, 300);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
